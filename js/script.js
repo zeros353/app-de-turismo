@@ -496,6 +496,130 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // =====================================
+    // INSTALACIÓN DE LA PWA
+    // =====================================
+
+    const esStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        navigator.standalone === true;
+
+    let eventoInstalacion = null;
+    let bannerInstalacion = null;
+
+    function ocultarBannerInstalacion() {
+        if (bannerInstalacion) {
+            bannerInstalacion.classList.add("oculto");
+        }
+    }
+
+    function crearBannerInstalacion() {
+        if (bannerInstalacion) return;
+
+        bannerInstalacion = document.createElement("div");
+        bannerInstalacion.className = "banner-instalacion oculto";
+
+        const texto = document.createElement("div");
+        texto.innerHTML =
+            "<strong>Instalar Descubre Iquitos</strong>" +
+            "<span>Ten la guía siempre a mano, incluso sin conexión.</span>";
+
+        const instrucciones = document.createElement("p");
+        instrucciones.className = "instrucciones-instalacion oculto";
+        texto.appendChild(instrucciones);
+
+        const acciones = document.createElement("div");
+        acciones.className = "banner-instalacion-acciones";
+
+        const botonInstalar = document.createElement("button");
+        botonInstalar.type = "button";
+        botonInstalar.className = "btn-instalar";
+        botonInstalar.textContent = "Instalar";
+        botonInstalar.addEventListener("click", async function () {
+            if (!eventoInstalacion) return;
+            eventoInstalacion.prompt();
+            const eleccion = await eventoInstalacion.userChoice;
+            if (eleccion.outcome === "accepted") {
+                ocultarBannerInstalacion();
+            }
+            eventoInstalacion = null;
+        });
+
+        const botonCerrar = document.createElement("button");
+        botonCerrar.type = "button";
+        botonCerrar.className = "btn-cerrar-instalar";
+        botonCerrar.textContent = "Ahora no";
+        botonCerrar.addEventListener("click", ocultarBannerInstalacion);
+
+        acciones.appendChild(botonInstalar);
+        acciones.appendChild(botonCerrar);
+        bannerInstalacion.appendChild(texto);
+        bannerInstalacion.appendChild(acciones);
+        document.body.appendChild(bannerInstalacion);
+    }
+
+    function mostrarBannerInstalacion(conBoton) {
+        crearBannerInstalacion();
+
+        const boton = bannerInstalacion.querySelector(".btn-instalar");
+        const instrucciones = bannerInstalacion.querySelector(
+            ".instrucciones-instalacion"
+        );
+
+        if (conBoton && eventoInstalacion) {
+            boton.classList.remove("oculto");
+            instrucciones.classList.add("oculto");
+        } else {
+            boton.classList.add("oculto");
+            instrucciones.textContent =
+                "Android (Chrome): menú ⋮ → Instalar app. " +
+                "iPhone (Safari): Compartir → Añadir a pantalla de inicio.";
+            instrucciones.classList.remove("oculto");
+        }
+
+        bannerInstalacion.classList.remove("oculto");
+    }
+
+    if (!esStandalone) {
+
+        const footer = document.querySelector("footer");
+
+        if (footer) {
+            const enlace = document.createElement("a");
+            enlace.href = "#";
+            enlace.className = "enlace-instalar";
+            enlace.textContent = "Instalar app";
+            enlace.addEventListener("click", function (evento) {
+                evento.preventDefault();
+
+                if (eventoInstalacion) {
+                    eventoInstalacion.prompt();
+                    eventoInstalacion.userChoice.then(function (eleccion) {
+                        if (eleccion.outcome === "accepted") {
+                            ocultarBannerInstalacion();
+                        }
+                        eventoInstalacion = null;
+                    });
+                } else {
+                    mostrarBannerInstalacion(false);
+                }
+            });
+            footer.appendChild(enlace);
+        }
+
+        window.addEventListener("beforeinstallprompt", function (evento) {
+            evento.preventDefault();
+            eventoInstalacion = evento;
+            mostrarBannerInstalacion(true);
+        });
+
+        setTimeout(function () {
+            if (!eventoInstalacion) {
+                mostrarBannerInstalacion(false);
+            }
+        }, 2000);
+    }
+
+    // =====================================
     // SERVICE WORKER (PWA)
     // =====================================
 

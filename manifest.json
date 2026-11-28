@@ -3,6 +3,7 @@
   "short_name": "Iquitos",
   "description": "Guía turística de Iquitos y la Amazonía peruana: hospedajes, artesanías, museos, lugares turísticos, restaurantes, actividades, servicios y mapa.",
   "lang": "es",
+  "id": "/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

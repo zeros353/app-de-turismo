@@ -638,6 +638,71 @@ footer p {
 }
 
 /* =========================================
+   INSTALACIÓN DE LA PWA
+========================================= */
+
+.enlace-instalar {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--blanco);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.banner-instalacion {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    max-width: 560px;
+    margin: 0 auto;
+    background-color: var(--verde-oscuro);
+    color: var(--blanco);
+    padding: 15px 18px;
+    border-radius: var(--radio);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.banner-instalacion strong {
+    display: block;
+    font-size: 16px;
+}
+
+.banner-instalacion span,
+.instrucciones-instalacion {
+    font-size: 13px;
+    line-height: 1.45;
+    opacity: 0.92;
+}
+
+.banner-instalacion-acciones {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.banner-instalacion button {
+    padding: 9px 14px;
+    font-size: 14px;
+}
+
+.btn-instalar {
+    background-color: var(--amarillo);
+    color: var(--verde-oscuro);
+}
+
+.btn-cerrar-instalar {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* =========================================
    DISEÑO RESPONSIVE
 ========================================= */
 

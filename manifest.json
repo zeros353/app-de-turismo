@@ -1,0 +1,33 @@
+{
+  "name": "Descubre Iquitos",
+  "short_name": "Iquitos",
+  "description": "Guía turística de Iquitos y la Amazonía peruana: hospedajes, artesanías, museos, lugares turísticos, restaurantes, actividades, servicios y mapa.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f8f3",
+  "theme_color": "#123d2b",
+  "categories": ["travel", "tourism", "lifestyle"],
+  "icons": [
+    {
+      "src": "imagenes/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "imagenes/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "imagenes/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
